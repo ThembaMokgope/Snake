@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-container">
+    <header>
+      <h1>Snake Game</h1>
+      <p>Eat the orange food and avoid new obstacles as you level up.</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Game statistics">
+      <div><span>Score</span><strong id="score">0</strong></div>
+      <div><span>Best score</span><strong id="best-score">0</strong></div>
+      <div><span>Level</span><strong id="level">1</strong></div>
+    </section>
+
+    <canvas id="game-board" width="480" height="480" aria-label="Snake playing field"></canvas>
+    <p id="status" role="status">Press Start to play.</p>
+
+    <div class="game-buttons">
+      <button id="start-button" type="button">Start / Restart</button>
+      <button id="pause-button" type="button">Pause / Resume</button>
+    </div>
+
+    <div class="direction-buttons" aria-label="Direction controls">
+      <button class="up" data-direction="up" type="button">Up</button>
+      <button class="left" data-direction="left" type="button">Left</button>
+      <button class="down" data-direction="down" type="button">Down</button>
+      <button class="right" data-direction="right" type="button">Right</button>
+    </div>
+
+    <p class="instructions">Press Space to pause.<br>
+      Every 5 points adds 3 dark obstacles and the speed of snake increase as the level.</p>
+  </main>
+</body>
+</html>

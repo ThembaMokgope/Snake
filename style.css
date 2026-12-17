@@ -1,0 +1,135 @@
+/* Blue-Green Snake - all visual colours can be changed here. */
+:root {
+  color-scheme: dark;
+  --background: #062a31;
+  --panel: #0c4850;
+  --board: #ffffff;
+  --border: #2aa5a3;
+  --text: #efffff;
+  --muted: #b4dcdb;
+  --accent: #63e1d5;
+  --button: #12636a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #2f3303,#000000);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.game-container {
+  width: min(95%, 550px);
+  padding: 24px;
+  text-align: center;
+}
+
+h1 { color: var(--accent); font-size: 42px; margin-bottom: 8px; }
+header p, .instructions { color: #f7e436; line-height: 1.6; }
+
+.scoreboard { display: flex; gap: 12px; margin: 24px 0 12px; }
+.scoreboard div {
+  flex: 1;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.scoreboard span { display: block; font-size: 13px; color: var(--muted); }
+.scoreboard strong { display: block; margin-top: 5px; font-size: 22px; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--board);
+  border: 6px solid #000000; /* Bold black border around the playing field */
+  border-radius: 10px;
+  touch-action: none;
+}
+
+#status { min-height: 24px; color: #e16363; font-weight: bold; }
+button {
+  padding: 12px 16px;
+  background: var(--button);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #16818a; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.game-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.direction-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 70px);
+  justify-content: center;
+  gap: 6px;
+  margin: 18px auto;
+}
+.direction-buttons .up { grid-column: 2; }
+.direction-buttons .left { grid-column: 1; }
+.direction-buttons .down { grid-column: 2; }
+.direction-buttons .right { grid-column: 3; }
+.instructions { font-size: 13px; }
+@media (max-width: 400px) { .game-container { padding: 12px; } h1 { font-size: 32px; } }
+
+/* Responsive layout: keep the square board inside the available screen space.
+   On very small screens, the page can scroll instead of clipping controls. */
+body {
+  display: block;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(10px, 2vw, 24px);
+}
+
+h1 { font-size: clamp(25px, 4vw, 42px); margin: 0 0 6px; }
+header p { margin: 0 0 10px; }
+.scoreboard { margin: 10px 0; }
+.scoreboard div { padding: 8px; }
+.scoreboard strong { font-size: clamp(17px, 2.5vw, 22px); }
+
+/* The canvas remains square while the drawing coordinates stay 480 x 480. */
+canvas {
+  width: min(100%, 70vh, 70dvh);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  margin-inline: auto;
+  border: 6px solid #000;
+}
+
+#status { margin: 8px 0; }
+.direction-buttons { margin: 10px auto; }
+.instructions { margin: 10px 0 0; }
+
+@media (max-width: 600px) {
+  .game-container { padding: 10px; }
+  canvas { width: min(100%, 58vh, 58dvh); }
+  .game-buttons button { min-height: 44px; }
+  .direction-buttons { grid-template-columns: repeat(3, minmax(65px, 76px)); }
+  .direction-buttons button { min-height: 44px; }
+  .instructions { font-size: 12px; }
+}
+
+@media (max-height: 700px) and (min-width: 601px) {
+  canvas { width: min(100%, 55vh, 55dvh); }
+  .direction-buttons { margin: 6px auto; }
+  .instructions { margin-top: 6px; }
+}
+
+@media (max-width: 360px) {
+  .scoreboard { gap: 5px; }
+  .scoreboard div { padding: 7px 3px; }
+  .game-buttons { gap: 6px; }
+  .game-buttons button { padding: 10px; font-size: 13px; }
+}
